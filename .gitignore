@@ -1,0 +1,20 @@
+node_modules
+dist
+.vite
+*.local
+*.tsbuildinfo
+.DS_Store
+
+# Secrets — never commit real keys or connection strings
+.env
+server/.env
+chatbot/.env
+
+# Python
+chatbot/.venv/
+**/__pycache__/
+.pytest_cache/
+*.pyc
+
+# Logs
+npm-debug.log*

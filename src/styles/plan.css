@@ -1,0 +1,484 @@
+/* ---------- Paydown plan ---------- */
+.plan-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.cash-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+}
+
+.cash-card .chip-row {
+  margin-bottom: 18px;
+}
+
+.cash-card > .fineprint {
+  margin-top: 15px;
+}
+
+.alloc-bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  margin-bottom: 12px;
+  border-radius: 99px;
+  background: rgba(17, 39, 31, 0.07);
+  overflow: hidden;
+}
+
+.alloc-seg {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: 4px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.seg-lime {
+  background: #cbe957;
+}
+
+.seg-green {
+  background: #2f6b50;
+}
+
+.seg-peach {
+  background: #f4b38f;
+}
+
+.seg-sky {
+  background: #9bc5e6;
+}
+
+.seg-sand {
+  background: #d7c6a3;
+}
+
+.seg-buffer {
+  background: rgba(17, 39, 31, 0.14);
+}
+
+.alloc-bar-empty {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-left: 13px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.alloc-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alloc-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.alloc-legend-row strong {
+  margin-left: auto;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.alloc-legend-name {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.legend-swatch {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.alloc-legend-row--buffer {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.alloc-legend-row--buffer strong {
+  font-weight: 700;
+}
+
+.plan-result--dark {
+  justify-content: flex-start;
+  padding: 24px;
+}
+
+.plan-score-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0 18px;
+}
+
+.plan-score-line > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plan-score-line span:not(.delta-pill) {
+  font-size: 9.5px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(238, 244, 236, 0.48);
+}
+
+.plan-score-line strong {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-score-line > svg {
+  flex: none;
+  color: rgba(238, 244, 236, 0.35);
+}
+
+.plan-score-line-new strong {
+  color: var(--lime);
+}
+
+.plan-score-line .delta-pill {
+  flex: none;
+  font-size: 11px;
+  margin-left: 2px;
+}
+
+.plan-offer-box {
+  margin-bottom: 14px;
+  padding: 15px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.plan-offer-main {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-top: 6px;
+}
+
+.plan-offer-main strong {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-offer-main span {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--lime);
+}
+
+.plan-offer-box p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: rgba(238, 244, 236, 0.58);
+}
+
+.plan-saving-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.plan-saving-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plan-saving-grid span {
+  font-size: 9px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: rgba(238, 244, 236, 0.48);
+}
+
+.plan-saving-grid strong {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-saving-grid strong small {
+  margin-left: 1px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(238, 244, 236, 0.55);
+}
+
+.plan-result-note {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: rgba(238, 244, 236, 0.5);
+}
+
+.plan-steps {
+  padding: 26px;
+}
+
+.plan-steps-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.plan-steps-head h3 {
+  margin: 6px 0 0;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.rule-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.rule-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px 5px 5px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rule-strip b {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--lime);
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.plan-step {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 19px 0;
+  border-top: 1px solid var(--line);
+}
+
+.plan-step:first-child {
+  padding-top: 4px;
+  border-top: 0;
+}
+
+.plan-step-num {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--forest);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.plan-step--p1 .plan-step-num {
+  background: var(--forest);
+  color: var(--lime);
+}
+
+.plan-step--p3 .plan-step-num {
+  background: var(--peach);
+  color: var(--ink);
+}
+
+.plan-step-main {
+  min-width: 0;
+}
+
+.plan-step-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+}
+
+.priority-pill {
+  display: inline-flex;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: rgba(17, 39, 31, 0.07);
+  color: var(--ink-2);
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.state-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  border-radius: 99px;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.state-pill--done {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.state-pill--partial {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.plan-step h4 {
+  margin: 0 0 5px;
+  font-size: 16.5px;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.plan-step-reason {
+  max-width: 720px;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.plan-step-account {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.plan-step-amount {
+  padding-top: 4px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 20px 24px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.plan-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.plan-empty h4 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.plan-empty p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.plan-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.plan-foot-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.plan-foot-item svg {
+  flex: none;
+  color: var(--good);
+}
+
+.plan-foot-item strong {
+  color: var(--ink);
+  font-weight: 800;
+}

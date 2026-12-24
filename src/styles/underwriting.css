@@ -1,0 +1,106 @@
+/* ---------- Underwriting readiness panel ---------- */
+.uw-card {
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.uw-card .card-head h3 {
+  font-size: 22px;
+  margin: 4px 0 0;
+}
+
+.uw-tracks {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+  gap: 14px;
+}
+
+.uw-track {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.uw-track-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.uw-track-main {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.uw-track-main strong {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.uw-track-main span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.uw-track p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.uw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.uw-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.uw-item--wide {
+  grid-column: 1 / -1;
+}
+
+.uw-item > span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.uw-item > strong {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.uw-item > small {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.uw-item--warn {
+  color: #b45309;
+}
+
+@media (max-width: 900px) {
+  .uw-tracks {
+    grid-template-columns: 1fr;
+  }
+}

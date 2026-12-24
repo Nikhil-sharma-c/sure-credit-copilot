@@ -1,0 +1,358 @@
+/* ---------- Ask Sure ---------- */
+.ask-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.chat-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 580px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(248, 246, 240, 0.6);
+}
+
+.chat-agent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-agent > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chat-agent strong {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.chat-agent span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.chat-agent i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--good);
+}
+
+.chat-scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-height: 280px;
+  max-height: 470px;
+  padding: 20px 20px 10px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.chat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  max-width: 92%;
+}
+
+.chat-row--assistant {
+  align-self: flex-start;
+}
+
+.chat-row--user {
+  align-self: flex-end;
+}
+
+.chat-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.chat-avatar--user {
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.chat-bubble {
+  min-width: 0;
+  padding: 12px 15px;
+  border-radius: 18px;
+}
+
+.chat-bubble--assistant {
+  border: 1px solid var(--line);
+  border-top-left-radius: 6px;
+  background: var(--surface-2);
+}
+
+.chat-bubble--user {
+  border-top-right-radius: 6px;
+  background: var(--forest);
+  color: #fff;
+}
+
+.chat-text {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 12.8px;
+  line-height: 1.62;
+}
+
+.chat-text p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.chat-bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.chat-bullet > span {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--good);
+}
+
+.chat-bullet p {
+  flex: 1;
+}
+
+.chat-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 11px;
+  padding: 7px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 800;
+  transition: background 0.18s, transform 0.18s;
+}
+
+.chat-cta:hover {
+  background: var(--lime-2);
+  transform: translateX(2px);
+}
+
+.chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 11px 20px 10px;
+  border-top: 1px solid var(--line);
+}
+
+.chat-suggestions button {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.chat-suggestions button:hover {
+  border-color: rgba(86, 130, 20, 0.25);
+  background: var(--lime-2);
+}
+
+.chat-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 20px 9px;
+  padding: 5px 5px 5px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  background: var(--surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.chat-input-row:focus-within {
+  border-color: var(--ink-2);
+  box-shadow: 0 0 0 3px rgba(17, 39, 31, 0.09);
+}
+
+.chat-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.chat-input-row input::placeholder {
+  color: var(--muted-2);
+}
+
+.send-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--forest);
+  transition: background 0.2s, transform 0.2s, opacity 0.2s;
+}
+
+.send-btn:hover:not(:disabled) {
+  background: #e1fb80;
+  transform: scale(1.04);
+}
+
+.send-btn:disabled {
+  opacity: 0.4;
+}
+
+.chat-card .chat-fineprint {
+  margin: 0 20px 14px;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.ask-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.context-card {
+  padding: 22px;
+}
+
+.context-card h3 {
+  margin: 5px 0 15px;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.context-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.context-row:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.context-row > span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.context-row strong {
+  text-align: right;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.context-row strong small {
+  margin-left: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.context-divider {
+  height: 1px;
+  margin: 13px 0 11px;
+  background: var(--line);
+}
+
+.ask-tip {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 8px;
+}
+
+.ask-tip .mini-label {
+  margin-bottom: 6px;
+}
+
+.ask-tip button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  transition: color 0.18s;
+}
+
+.ask-tip button:hover {
+  color: var(--good);
+}
+
+.ask-tip button svg {
+  flex: none;
+  color: var(--muted);
+}
