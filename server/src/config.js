@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
@@ -16,10 +17,11 @@ let piiKey;
 if (/^[0-9a-fA-F]{64}$/.test(piiKeyRaw)) {
   piiKey = Buffer.from(piiKeyRaw, 'hex');
 } else {
-  // Hosting platforms often generate base64 secrets; accept any 32-byte base64 value.
+  // Hosting platforms generate secrets in their own format. Accept a 32-byte
+  // base64 value as-is; hash anything else (any length) to 32 bytes.
   piiKey = Buffer.from(piiKeyRaw, 'base64');
   if (piiKey.length !== 32) {
-    throw new Error('PII_ENCRYPTION_KEY must be 64 hex characters or a 32-byte base64 string.');
+    piiKey = crypto.createHash('sha256').update(piiKeyRaw, 'utf8').digest();
   }
 }
 

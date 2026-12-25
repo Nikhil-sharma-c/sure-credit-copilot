@@ -76,7 +76,7 @@ cp chatbot/.env.example chatbot/.env     # fill GEMINI_API_KEY, shared internal 
 
 - The same random value must be in `CHATBOT_INTERNAL_KEY` in `server/.env` and `chatbot/.env`.
 - Generate secrets with `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`.
-- `PII_ENCRYPTION_KEY` must be 32 bytes for AES-256-GCM: 64 hex characters, or a base64 string that decodes to 32 bytes.
+- `PII_ENCRYPTION_KEY` is 32 bytes for AES-256-GCM: 64 hex characters are used directly. Any other long random value is hashed (SHA-256) to 32 bytes, so generated platform secrets work.
 - Both `.env` files are gitignored. Never commit real keys.
 
 ### 2. API (port 4000)
@@ -139,7 +139,7 @@ docker build -f deploy/Dockerfile -t sure-credit-copilot .
 docker run --env-file server/.env -p 8080:8080 -e PORT=8080 -e COOKIE_SECURE=false sure-credit-copilot
 ```
 
-`PII_ENCRYPTION_KEY` accepts 64 hex characters or a 32-byte base64 string, so hosting platforms can generate it.
+`PII_ENCRYPTION_KEY` accepts any long random value: 64 hex characters are used directly, and other formats are hashed to 32 bytes, so hosting platforms can generate it.
 
 ## Authentication and security model
 
