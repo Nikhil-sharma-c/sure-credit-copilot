@@ -1,0 +1,41 @@
+# Render Blueprint: one Docker web service that runs nginx (client), the Node API
+# and the Python chatbot in the same container. MongoDB Atlas stays external.
+#
+# Deploy: https://dashboard.render.com/blueprint/new?repo=https://github.com/Nikhil-sharma-c/sure-credit-copilot
+# Set MONGODB_URI and GEMINI_API_KEY when prompted. The other secrets are generated.
+
+services:
+  - type: web
+    name: sure-credit-copilot
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: PII_ENCRYPTION_KEY
+        generateValue: true
+      - key: CHATBOT_INTERNAL_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SEED_ON_START
+        value: "true"
+      - key: CHAT_DAILY_LIMIT
+        value: "40"
+      - key: ADMIN_CHAT_DAILY_LIMIT
+        value: "300"

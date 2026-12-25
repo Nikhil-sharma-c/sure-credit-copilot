@@ -1,9 +1,11 @@
 node_modules
 dist
 .vite
-server
-chatbot
-scripts
-README.md
 .env
+**/.env
 *.local
+.git
+*.tsbuildinfo
+chatbot/.venv
+**/__pycache__
+.pytest_cache

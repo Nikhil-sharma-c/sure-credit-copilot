@@ -11,9 +11,24 @@ const required = (name, fallback) => {
   return value;
 };
 
-const piiKeyHex = required('PII_ENCRYPTION_KEY');
-if (!/^[0-9a-fA-F]{64}$/.test(piiKeyHex)) {
-  throw new Error('PII_ENCRYPTION_KEY must be a 64-character hex string (32 bytes).');
+const piiKeyRaw = required('PII_ENCRYPTION_KEY').trim();
+let piiKey;
+if (/^[0-9a-fA-F]{64}$/.test(piiKeyRaw)) {
+  piiKey = Buffer.from(piiKeyRaw, 'hex');
+} else {
+  // Hosting platforms often generate base64 secrets; accept any 32-byte base64 value.
+  piiKey = Buffer.from(piiKeyRaw, 'base64');
+  if (piiKey.length !== 32) {
+    throw new Error('PII_ENCRYPTION_KEY must be 64 hex characters or a 32-byte base64 string.');
+  }
+}
+
+const clientOrigins = (process.env.CLIENT_ORIGINS ?? 'http://127.0.0.1:5173,http://localhost:5173')
+  .split(',')
+  .map((value) => value.trim())
+  .filter(Boolean);
+if (process.env.RENDER_EXTERNAL_URL && !clientOrigins.includes(process.env.RENDER_EXTERNAL_URL)) {
+  clientOrigins.push(process.env.RENDER_EXTERNAL_URL);
 }
 
 const portValue = Number(process.env.PORT);
@@ -31,16 +46,13 @@ export const config = {
   host: process.env.HOST || '127.0.0.1',
   port: Number.isFinite(portValue) && portValue > 0 ? portValue : 4000,
   trustProxy: parseTrustProxy(process.env.TRUST_PROXY),
-  clientOrigins: (process.env.CLIENT_ORIGINS ?? 'http://127.0.0.1:5173,http://localhost:5173')
-    .split(',')
-    .map((value) => value.trim())
-    .filter(Boolean),
+  clientOrigins,
   mongoUri: required('MONGODB_URI'),
   jwtAccessSecret: required('JWT_ACCESS_SECRET'),
   jwtRefreshSecret: required('JWT_REFRESH_SECRET'),
   accessTokenTtl: process.env.ACCESS_TOKEN_TTL ?? '15m',
   refreshTokenDays: Number(process.env.REFRESH_TOKEN_DAYS ?? 7),
-  piiKey: Buffer.from(piiKeyHex, 'hex'),
+  piiKey,
   chatbotUrl: (process.env.CHATBOT_URL ?? 'http://127.0.0.1:8000').replace(/\/$/, ''),
   chatbotInternalKey: required('CHATBOT_INTERNAL_KEY'),
   chatDailyLimit: Number(process.env.CHAT_DAILY_LIMIT ?? 40),
